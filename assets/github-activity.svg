@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="775" height="200" viewBox="0 0 775 200" role="img" aria-label="GitHub Activity">
   <rect width="775" height="200" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
   <text x="18" y="24" fill="#f0f6fc" font-size="13" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">GitHub Commit Activity · @frog9088</text>
-  <text x="757" y="24" text-anchor="end" fill="#58a6ff" font-size="11.5" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">232 contributions (12m) · 129 active days · 97d streak</text>
+  <text x="757" y="24" text-anchor="end" fill="#58a6ff" font-size="11.5" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">234 contributions (12m) · 129 active days · 97d streak</text>
   <text x="32" y="48" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Jan</text>
   <text x="102" y="48" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Feb</text>
   <text x="158" y="48" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Mar</text>
@@ -378,14 +378,18 @@
   <rect x="732" y="112" width="11" height="11" rx="2.5" fill="#79c0ff" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5"><title>2026-12-17: 7 contributions</title></rect>
   <rect x="732" y="126" width="11" height="11" rx="2.5" fill="#388bfd" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5"><title>2026-12-18: 1 contribution</title></rect>
   <rect x="732" y="140" width="11" height="11" rx="2.5" fill="#79c0ff" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5"><title>2026-12-19: 3 contributions</title></rect>
-  <rect x="746" y="56" width="11" height="11" rx="2.5" fill="#79c0ff" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5"><title>2026-12-20: 9 contributions</title></rect>
+  <rect x="746" y="56" width="11" height="11" rx="2.5" fill="#79c0ff" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5"><title>2026-12-20: 11 contributions</title></rect>
   <clipPath id="lang-bar-clip"><rect x="18" y="164" width="739" height="6" rx="3"/></clipPath>
   <g clip-path="url(#lang-bar-clip)">
-  <rect x="18.00" y="164" width="713.79" height="6" fill="#3572A5"/>
-  <rect x="731.79" y="164" width="25.21" height="6" fill="#f1e05a"/>
+  <rect x="18.00" y="164" width="414.01" height="6" fill="#3572A5"/>
+  <rect x="432.01" y="164" width="310.21" height="6" fill="#F05138"/>
+  <rect x="742.23" y="164" width="14.41" height="6" fill="#f1e05a"/>
+  <rect x="756.63" y="164" width="2.00" height="6" fill="#701516"/>
   </g>
-  <circle cx="22" cy="182.5" r="3.5" fill="#3572A5"/><text x="29" y="186" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Python 96.6%</text>
-  <circle cx="116" cy="182.5" r="3.5" fill="#f1e05a"/><text x="123" y="186" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">JavaScript 3.4%</text>
+  <circle cx="22" cy="182.5" r="3.5" fill="#3572A5"/><text x="29" y="186" fill="#c9d1d9" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Python 56.0%</text>
+  <circle cx="116" cy="182.5" r="3.5" fill="#F05138"/><text x="123" y="186" fill="#c9d1d9" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Swift 42.0%</text>
+  <circle cx="204" cy="182.5" r="3.5" fill="#f1e05a"/><text x="211" y="186" fill="#c9d1d9" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">JavaScript 1.9%</text>
+  <circle cx="316" cy="182.5" r="3.5" fill="#701516"/><text x="323" y="186" fill="#c9d1d9" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Ruby 0.0%</text>
   <text x="649" y="186" fill="#8b949e" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Less</text>
   <rect x="675" y="178" width="9" height="9" rx="2" fill="#161b22"/>
   <rect x="687" y="178" width="9" height="9" rx="2" fill="#0c2d6b"/>

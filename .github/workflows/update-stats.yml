@@ -16,17 +16,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate GitHub activity SVG
+      - name: Generate GitHub activity and KPI SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: frog9088
         run: python3 scripts/generate_github_card.py
-      - name: Commit updated SVG if changed
+      - name: Commit updated SVGs if changed
         run: |
-          if [[ -n "$(git status --porcelain assets/github-activity.svg)" ]]; then
+          if [[ -n "$(git status --porcelain assets/github-activity.svg assets/kpi-strip.svg)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/github-activity.svg
-            git commit -m "chore: refresh GitHub activity card"
+            git add assets/github-activity.svg assets/kpi-strip.svg
+            git commit -m "chore: refresh GitHub activity and KPI cards"
             git push
           fi

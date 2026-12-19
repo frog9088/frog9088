@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Generate a dark-mode GitHub commit activity & language breakdown SVG."""
+"""Generate dark-mode GitHub commit activity SVG and 4-card KPI strip SVG."""
 
 from __future__ import annotations
 
 import json
 import os
 import subprocess
-import sys
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "frog9088")
-OUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "github-activity.svg"
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+ACTIVITY_OUT = ASSETS_DIR / "github-activity.svg"
+KPI_OUT = ASSETS_DIR / "kpi-strip.svg"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -32,9 +33,10 @@ query($login: String!) {
         }
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
       nodes {
         name
+        isFork
         languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -67,9 +69,10 @@ query {
         }
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+    repositories(first: 100, ownerAffiliations: OWNER) {
       nodes {
         name
+        isFork
         languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -84,6 +87,8 @@ query {
   }
 }
 """
+
+INCLUDED_FORKS = {"codex-island"}
 
 
 def fetch_graphql() -> dict:
@@ -106,13 +111,32 @@ def fetch_graphql() -> dict:
             data = json.loads(resp.read().decode("utf-8"))
         return data["data"]["user"]
 
-    # Local fallback via authenticated gh CLI (includes private repo language totals).
     raw = subprocess.check_output(
         ["gh", "api", "graphql", "-f", f"query={VIEWER_QUERY}"],
         text=True,
         timeout=20,
     )
     return json.loads(raw)["data"]["viewer"]
+
+
+def fetch_ai_summary() -> dict:
+    url = f"https://raw.githubusercontent.com/{USERNAME}/ai-usage-grass/main/data/summary.json"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "frog9088-profile-stats"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return {}
+
+
+def format_tokens(n: int) -> str:
+    if n >= 1_000_000_000:
+        return f"{n / 1_000_000_000:.2f}B"
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}K"
+    return str(n)
 
 
 def compute_streaks(days: list[dict]) -> tuple[int, int]:
@@ -156,7 +180,49 @@ def level_for(count: int, non_zero: list[int]) -> int:
     return 4
 
 
-def render_svg(user_data: dict) -> str:
+def render_kpi_svg(user_data: dict, ai_summary: dict) -> str:
+    cal = user_data["contributionsCollection"]["contributionCalendar"]
+    total_contribs = cal["totalContributions"]
+    all_days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+    gh_streak, _ = compute_streaks(all_days)
+
+    ai_tokens = int(ai_summary.get("totalTokens", 0))
+    ai_active = int(ai_summary.get("activeDays", 0))
+    ai_streak = int(ai_summary.get("currentStreak", gh_streak))
+    ai_year = ai_summary.get("year", date.today().year)
+    provider_count = len([v for v in (ai_summary.get("providers") or {}).values() if v > 0]) or 3
+
+    cards = [
+        ("#E07A5F", f"AI TOKENS ({ai_year})", format_tokens(ai_tokens) if ai_tokens else "—", f"{provider_count} providers tracked"),
+        ("#10B981", "ACTIVE STREAK", f"{ai_streak}d", f"{ai_active} active days YTD" if ai_active else f"{gh_streak}d GitHub streak"),
+        ("#58A6FF", "GITHUB (12M)", f"{total_contribs}", "commits & contributions"),
+        ("#B69CFF", "RESEARCH & SW", "KBS · ASK", "Co-1st Author · SW Reg."),
+    ]
+
+    width = 775
+    height = 76
+    gap = 11
+    card_w = (width - gap * 3) / 4
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Profile Metrics">',
+    ]
+    for idx, (accent, label, value, sub) in enumerate(cards):
+        x = idx * (card_w + gap)
+        parts.append(
+            f'  <g transform="translate({x:.2f}, 0)">'
+            f'<rect width="{card_w:.2f}" height="{height}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>'
+            f'<rect x="14" y="1" width="38" height="2.5" rx="1.25" fill="{accent}"/>'
+            f'<text x="14" y="21" fill="#8b949e" font-size="9.5" font-weight="600" letter-spacing="0.6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{escape(label)}</text>'
+            f'<text x="14" y="47" fill="#f0f6fc" font-size="21" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{escape(value)}</text>'
+            f'<text x="14" y="64" fill="{accent}" fill-opacity="0.88" font-size="10" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{escape(sub)}</text>'
+            f"</g>"
+        )
+    parts.append("</svg>\n")
+    return "\n".join(parts)
+
+
+def render_activity_svg(user_data: dict) -> str:
     cal = user_data["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"]
     all_days = [d for w in weeks for d in w["contributionDays"]]
@@ -165,11 +231,12 @@ def render_svg(user_data: dict) -> str:
     active_days = len(non_zero)
     current_streak, _ = compute_streaks(all_days)
 
-    # Aggregate source-code language bytes (exclude notebook JSON blobs & markup).
     excluded = {"Jupyter Notebook", "HTML", "CSS", "Makefile", "Shell", "Dockerfile", "MDX"}
     lang_bytes: dict[str, int] = {}
     lang_colors: dict[str, str] = {}
     for repo in user_data["repositories"]["nodes"]:
+        if repo.get("isFork") and repo.get("name") not in INCLUDED_FORKS:
+            continue
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
             if name in excluded:
@@ -189,7 +256,6 @@ def render_svg(user_data: dict) -> str:
     palette = ["#161b22", "#0c2d6b", "#1158c7", "#388bfd", "#79c0ff"]
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-    # Month labels aligned to first week containing the 1st of a month
     month_svg: list[str] = []
     seen_months: set[tuple[int, int]] = set()
     for col, week in enumerate(weeks):
@@ -246,12 +312,11 @@ def render_svg(user_data: dict) -> str:
         label = f"{name} {pct:.1f}%"
         lang_items.append(
             f'<circle cx="{lx + 4}" cy="{legend_y - 3.5}" r="3.5" fill="{color}"/>'
-            f'<text x="{lx + 11}" y="{legend_y}" fill="#8b949e" font-size="10" '
+            f'<text x="{lx + 11}" y="{legend_y}" fill="#c9d1d9" font-size="10" '
             f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{escape(label)}</text>'
         )
         lx += int(len(label) * 6.0) + 22
 
-    # Right-side Less / More legend
     legend_right = width - left_pad
     scale_svg = [
         f'<text x="{legend_right - 108}" y="{legend_y}" fill="#8b949e" font-size="10" '
@@ -289,10 +354,11 @@ def render_svg(user_data: dict) -> str:
 
 def main() -> int:
     user_data = fetch_graphql()
-    svg = render_svg(user_data)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(svg, encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({len(svg)} bytes)")
+    ai_summary = fetch_ai_summary()
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    ACTIVITY_OUT.write_text(render_activity_svg(user_data), encoding="utf-8")
+    KPI_OUT.write_text(render_kpi_svg(user_data, ai_summary), encoding="utf-8")
+    print(f"Wrote {ACTIVITY_OUT} and {KPI_OUT}")
     return 0
 
 

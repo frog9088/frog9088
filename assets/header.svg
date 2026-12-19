@@ -1,35 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="775" height="122" viewBox="0 0 775 122" role="img" aria-label="Jungmin Lee — AI Researcher &amp; ML Systems Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="775" height="156" viewBox="0 0 775 156" role="img" aria-label="Jungmin Lee — AI Safety Researcher &amp; ML Systems Engineer">
   <defs>
-    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#39d353"/>
-      <stop offset="50%" stop-color="#58a6ff"/>
-      <stop offset="100%" stop-color="#a371f7"/>
+    <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E07A5F"/>
+      <stop offset="35%" stop-color="#10B981"/>
+      <stop offset="70%" stop-color="#58A6FF"/>
+      <stop offset="100%" stop-color="#B69CFF"/>
     </linearGradient>
-    <radialGradient id="subtle-glow" cx="88%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.14"/>
+    <radialGradient id="glow-violet" cx="88%" cy="12%" r="46%">
+      <stop offset="0%" stop-color="#B69CFF" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow-emerald" cx="14%" cy="92%" r="42%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+    <style>
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 0.9; }
+        50%, 100% { opacity: 0; }
+      }
+      .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
+      .cursor-bar { animation: blink 1.15s step-end infinite; }
+    </style>
   </defs>
-  <rect width="775" height="122" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <rect width="775" height="122" rx="10" fill="url(#subtle-glow)"/>
-  <rect x="1" y="1" width="773" height="2.5" rx="1.25" fill="url(#accent-line)"/>
 
-  <text x="24" y="44" fill="#f0f6fc" font-size="23" font-weight="700" letter-spacing="-0.3" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Jungmin Lee</text>
-  <text x="751" y="42" text-anchor="end" fill="#8b949e" font-size="11.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">SKKU · M.S. Student</text>
+  <rect width="775" height="156" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <rect width="775" height="156" rx="12" fill="url(#dot-grid)"/>
+  <rect width="775" height="156" rx="12" fill="url(#glow-violet)"/>
+  <rect width="775" height="156" rx="12" fill="url(#glow-emerald)"/>
+  <rect x="1" y="1" width="773" height="3" rx="1.5" fill="url(#top-bar)"/>
 
-  <text x="24" y="69" fill="#c9d1d9" font-size="13.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">AI Safety Researcher &amp; ML Systems Engineer</text>
+  <!-- Name + live affiliation badge -->
+  <text x="26" y="46" fill="#f0f6fc" font-size="26" font-weight="700" letter-spacing="-0.4" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Jungmin Lee</text>
 
+  <g>
+    <rect x="572" y="25" width="177" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="0.9"/>
+    <circle class="pulse-dot" cx="586" cy="37" r="3.6" fill="#10B981"/>
+    <text x="596" y="40.8" fill="#c9d1d9" font-size="11" font-weight="500" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">SKKU · M.S. Student</text>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="26" y="71" fill="#c9d1d9" font-size="13.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">AI Safety Researcher &amp; ML Systems Engineer — Trustworthy ML, Vision &amp; Agentic Tooling</text>
+
+  <!-- Terminal command line -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">
+    <rect x="26" y="83" width="723" height="24" rx="6" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="0.7"/>
+    <text x="36" y="98.5" fill="#10B981">$</text>
+    <text x="48" y="98.5" fill="#8b949e">research --topics</text>
+    <text x="169" y="98.5" fill="#e6edf3">"Machine Unlearning, Adversarial Robustness, MLLM Safety"</text>
+    <text x="556" y="98.5" fill="#8b949e">--stack</text>
+    <text x="608" y="98.5" fill="#79c0ff">PyTorch · Swift</text>
+    <rect class="cursor-bar" x="713" y="89.5" width="6" height="11" rx="1" fill="#B69CFF"/>
+  </g>
+
+  <!-- Research focus pills with brand dots -->
   <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">
-    <rect x="24" y="84" width="154" height="22" rx="5" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
-    <text x="101" y="98.5" text-anchor="middle" fill="#79c0ff">Adversarial Robustness</text>
+    <rect x="26" y="118" width="166" height="23" rx="6" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <circle cx="38" cy="129.5" r="3" fill="#58A6FF"/>
+    <text x="47" y="133" fill="#c9d1d9">Adversarial Robustness</text>
 
-    <rect x="186" y="84" width="134" height="22" rx="5" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
-    <text x="253" y="98.5" text-anchor="middle" fill="#39d353">Machine Unlearning</text>
+    <rect x="200" y="118" width="144" height="23" rx="6" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <circle cx="212" cy="129.5" r="3" fill="#10B981"/>
+    <text x="221" y="133" fill="#c9d1d9">Machine Unlearning</text>
 
-    <rect x="328" y="84" width="126" height="22" rx="5" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
-    <text x="391" y="98.5" text-anchor="middle" fill="#d2a8ff">Multimodal Safety</text>
+    <rect x="352" y="118" width="138" height="23" rx="6" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <circle cx="364" cy="129.5" r="3" fill="#B69CFF"/>
+    <text x="373" y="133" fill="#c9d1d9">Multimodal Safety</text>
 
-    <rect x="462" y="84" width="144" height="22" rx="5" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
-    <text x="534" y="98.5" text-anchor="middle" fill="#ffa657">LLM &amp; Agent Systems</text>
+    <rect x="498" y="118" width="154" height="23" rx="6" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <circle cx="510" cy="129.5" r="3" fill="#E07A5F"/>
+    <text x="519" y="133" fill="#c9d1d9">LLM &amp; Agent Systems</text>
   </g>
 </svg>
