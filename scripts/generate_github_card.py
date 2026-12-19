@@ -244,7 +244,9 @@ def render_activity_svg(user_data: dict) -> str:
             lang_bytes[name] = lang_bytes.get(name, 0) + edge["size"]
             lang_colors[name] = edge["node"].get("color") or "#8b949e"
 
-    top_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    raw_top = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    raw_total = sum(v for _, v in raw_top) or 1
+    top_langs = [(k, v) for k, v in raw_top if (v / raw_total * 100) >= 0.5] or raw_top[:1]
     total_lang_bytes = sum(v for _, v in top_langs) or 1
 
     width = 775
