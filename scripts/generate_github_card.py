@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Generate a dark-mode GitHub commit activity & language breakdown SVG."""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta
+from html import escape
+from pathlib import Path
+
+USERNAME = os.environ.get("GITHUB_USERNAME", "frog9088")
+OUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "github-activity.svg"
+
+GRAPHQL_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    login
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+      nodes {
+        name
+        languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+VIEWER_QUERY = """
+query {
+  viewer {
+    login
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+      nodes {
+        name
+        languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_graphql() -> dict:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        payload = json.dumps(
+            {"query": GRAPHQL_QUERY, "variables": {"login": USERNAME}}
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "frog9088-profile-stats",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["data"]["user"]
+
+    # Local fallback via authenticated gh CLI (includes private repo language totals).
+    raw = subprocess.check_output(
+        ["gh", "api", "graphql", "-f", f"query={VIEWER_QUERY}"],
+        text=True,
+        timeout=20,
+    )
+    return json.loads(raw)["data"]["viewer"]
+
+
+def compute_streaks(days: list[dict]) -> tuple[int, int]:
+    active = {d["date"] for d in days if d["contributionCount"] > 0}
+    if not active:
+        return 0, 0
+    parsed = sorted(date.fromisoformat(s) for s in active)
+    longest = run = 0
+    prev: date | None = None
+    for d in parsed:
+        if prev and (d - prev) == timedelta(days=1):
+            run += 1
+        else:
+            run = 1
+        longest = max(longest, run)
+        prev = d
+
+    latest = max(date.fromisoformat(d["date"]) for d in days)
+    cursor = latest
+    if cursor.isoformat() not in active:
+        cursor = cursor - timedelta(days=1)
+    current = 0
+    while cursor.isoformat() in active:
+        current += 1
+        cursor -= timedelta(days=1)
+    return current, longest
+
+
+def level_for(count: int, non_zero: list[int]) -> int:
+    if count <= 0:
+        return 0
+    if len(non_zero) < 4:
+        return min(4, count)
+    rank = sum(1 for v in non_zero if v <= count) / len(non_zero)
+    if rank < 0.25:
+        return 1
+    if rank < 0.55:
+        return 2
+    if rank < 0.82:
+        return 3
+    return 4
+
+
+def render_svg(user_data: dict) -> str:
+    cal = user_data["contributionsCollection"]["contributionCalendar"]
+    weeks = cal["weeks"]
+    all_days = [d for w in weeks for d in w["contributionDays"]]
+    non_zero = sorted(d["contributionCount"] for d in all_days if d["contributionCount"] > 0)
+    total_contribs = cal["totalContributions"]
+    active_days = len(non_zero)
+    current_streak, _ = compute_streaks(all_days)
+
+    # Aggregate source-code language bytes (exclude notebook JSON blobs & markup).
+    excluded = {"Jupyter Notebook", "HTML", "CSS", "Makefile", "Shell", "Dockerfile", "MDX"}
+    lang_bytes: dict[str, int] = {}
+    lang_colors: dict[str, str] = {}
+    for repo in user_data["repositories"]["nodes"]:
+        for edge in repo["languages"]["edges"]:
+            name = edge["node"]["name"]
+            if name in excluded:
+                continue
+            lang_bytes[name] = lang_bytes.get(name, 0) + edge["size"]
+            lang_colors[name] = edge["node"].get("color") or "#8b949e"
+
+    top_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    total_lang_bytes = sum(v for _, v in top_langs) or 1
+
+    width = 775
+    cell = 11
+    gap = 3
+    step = cell + gap
+    left_pad = 18
+    top_pad = 56
+    palette = ["#161b22", "#0c2d6b", "#1158c7", "#388bfd", "#79c0ff"]
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    # Month labels aligned to first week containing the 1st of a month
+    month_svg: list[str] = []
+    seen_months: set[tuple[int, int]] = set()
+    for col, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            dt = date.fromisoformat(day["date"])
+            key = (dt.year, dt.month)
+            if dt.day <= 7 and key not in seen_months:
+                seen_months.add(key)
+                x = left_pad + col * step
+                if x <= width - 34:
+                    month_svg.append(
+                        f'<text x="{x}" y="{top_pad - 8}" fill="#8b949e" font-size="10" '
+                        f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
+                        f'{months[dt.month - 1]}</text>'
+                    )
+                break
+
+    cells_svg: list[str] = []
+    for col, week in enumerate(weeks):
+        for row, day in enumerate(week["contributionDays"]):
+            cnt = day["contributionCount"]
+            lvl = level_for(cnt, non_zero)
+            x = left_pad + col * step
+            y = top_pad + row * step
+            title = f"{day['date']}: {cnt} contribution{'s' if cnt != 1 else ''}"
+            cells_svg.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" '
+                f'fill="{palette[lvl]}" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5">'
+                f"<title>{escape(title)}</title></rect>"
+            )
+
+    bar_y = top_pad + 7 * step + 10
+    bar_w = width - left_pad * 2
+    bar_svg: list[str] = [
+        f'<clipPath id="lang-bar-clip"><rect x="{left_pad}" y="{bar_y}" width="{bar_w}" height="6" rx="3"/></clipPath>',
+        '<g clip-path="url(#lang-bar-clip)">',
+    ]
+    cursor_x = float(left_pad)
+    for name, size in top_langs:
+        seg_w = bar_w * (size / total_lang_bytes)
+        color = lang_colors.get(name, "#8b949e")
+        bar_svg.append(
+            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{max(seg_w, 2.0):.2f}" height="6" fill="{color}"/>'
+        )
+        cursor_x += seg_w
+    bar_svg.append("</g>")
+
+    legend_y = bar_y + 22
+    lang_items: list[str] = []
+    lx = left_pad
+    for name, size in top_langs:
+        pct = size / total_lang_bytes * 100
+        color = lang_colors.get(name, "#8b949e")
+        label = f"{name} {pct:.1f}%"
+        lang_items.append(
+            f'<circle cx="{lx + 4}" cy="{legend_y - 3.5}" r="3.5" fill="{color}"/>'
+            f'<text x="{lx + 11}" y="{legend_y}" fill="#8b949e" font-size="10" '
+            f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{escape(label)}</text>'
+        )
+        lx += int(len(label) * 6.0) + 22
+
+    # Right-side Less / More legend
+    legend_right = width - left_pad
+    scale_svg = [
+        f'<text x="{legend_right - 108}" y="{legend_y}" fill="#8b949e" font-size="10" '
+        f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Less</text>'
+    ]
+    for idx, color in enumerate(palette):
+        sx = legend_right - 82 + idx * 12
+        scale_svg.append(
+            f'<rect x="{sx}" y="{legend_y - 8}" width="9" height="9" rx="2" fill="{color}"/>'
+        )
+    scale_svg.append(
+        f'<text x="{legend_right - 20}" y="{legend_y}" fill="#8b949e" font-size="10" '
+        f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">More</text>'
+    )
+
+    height = legend_y + 14
+    headline = f"{total_contribs} contributions (12m) · {active_days} active days · {current_streak}d streak"
+
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="GitHub Activity">',
+            f'  <rect width="{width}" height="{height}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
+            f'  <text x="{left_pad}" y="24" fill="#f0f6fc" font-size="13" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">GitHub Commit Activity · @{escape(USERNAME)}</text>',
+            f'  <text x="{width - left_pad}" y="24" text-anchor="end" fill="#58a6ff" font-size="11.5" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{escape(headline)}</text>',
+            "  " + "\n  ".join(month_svg),
+            "  " + "\n  ".join(cells_svg),
+            "  " + "\n  ".join(bar_svg),
+            "  " + "\n  ".join(lang_items),
+            "  " + "\n  ".join(scale_svg),
+            "</svg>",
+            "",
+        ]
+    )
+
+
+def main() -> int:
+    user_data = fetch_graphql()
+    svg = render_svg(user_data)
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(svg, encoding="utf-8")
+    print(f"Wrote {OUT_PATH} ({len(svg)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,32 @@
+name: Update GitHub Activity SVG
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate GitHub activity SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: frog9088
+        run: python3 scripts/generate_github_card.py
+      - name: Commit updated SVG if changed
+        run: |
+          if [[ -n "$(git status --porcelain assets/github-activity.svg)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/github-activity.svg
+            git commit -m "chore: refresh GitHub activity card"
+            git push
+          fi
