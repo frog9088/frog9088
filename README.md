@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://app.notion.com/p/4370fd754bed81fd9691c0709126ce13"><strong>Notion</strong> (sign-in required)</a> &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/%EC%A0%95%EB%AF%BC-%EC%9D%B4-1bbb55310/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
   <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html"><strong>Research</strong></a> &nbsp; · &nbsp;
   <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#catalog"><strong>University projects</strong></a>
