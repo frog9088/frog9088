@@ -3,6 +3,21 @@
 </p>
 
 <p align="center">
+  <a href="https://www.linkedin.com/in/%EC%A0%95%EB%AF%BC-%EC%9D%B4-1bbb55310/"><strong>LinkedIn</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/"><strong>Portfolio</strong></a> <sub>(private)</sub>
+  &nbsp; · &nbsp;
+  <a href="https://doi.org/10.1016/j.knosys.2026.116283"><strong>Research paper</strong></a>
+</p>
+
+<p align="center">
+  <strong>University projects</strong> &nbsp;·&nbsp;
+  <a href="https://github.com/frog9088/Samsung_OCR-Chatbot">Financial document QA</a>
+  &nbsp;·&nbsp; <a href="https://github.com/frog9088/DM24_FinalProject">Student outcome prediction</a>
+  &nbsp;·&nbsp; <a href="https://github.com/frog9088/OS">Pintos OS</a>
+</p>
+
+<p align="center">
   <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
 </p>
 
