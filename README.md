@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="Jungmin Lee — AI Safety Researcher & ML Systems Engineer" width="100%"/>
+  <img src="./assets/header.svg" alt="Jungmin Lee — Machine unlearning, adversarial robustness and retrieval systems" width="100%"/>
 </p>
 
 <p align="center">
@@ -10,27 +10,17 @@
   <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#catalog"><strong>University projects</strong></a>
 </p>
 
-### Activity
+<p align="center">Sungkyunkwan University · M.S. candidate, expected February 2027 · <a href="mailto:starjungmin@skku.edu">starjungmin@skku.edu</a></p>
 
-<p align="center">
-  <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
-</p>
-
-<p align="center">
-  <a href="https://github.com/frog9088/ai-usage-grass">
-    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
-  </a>
-</p>
+### GitHub Activity
 
 <p align="center">
   <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
 </p>
 
-<sub>Daily AI usage by provider · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
+### Featured repositories
 
----
-
-I study what neural networks retain after unlearning and how image classifiers respond to perturbations. I also build retrieval systems that trace answers back to a page in a report or a file in a codebase.
+[**DoDoDocs**](https://github.com/DoDoDocs/dododocs-ai) · [Samsung Securities QA](https://github.com/frog9088/Samsung_OCR-Chatbot) · [Parfumo](https://github.com/frog9088/parfumo) · [Student outcomes](https://github.com/frog9088/DM24_FinalProject) · [CodexIsland](https://github.com/frog9088/codex-island) · [AI Token Grass](https://github.com/frog9088/ai-usage-grass)
 
 ## Selected research
 
@@ -40,34 +30,34 @@ We separated features specific to the data being removed from features shared wi
 
 **Adversarial robustness** · Two first-author conference papers
 
-- [CGR-MART · IEIE 2026](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#conf2) — I used the change in confidence under perturbation to reweight training examples. On CIFAR-10 with ResNet-18, accuracy under a 20-step attack reached **56.32%**, 1.62 percentage points above MART. Clean accuracy changed from 82.72% to 82.75%.
+- [CGR-MART · IEIE 2026](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#conf2) — I used the change in confidence under perturbation to reweight training examples. On CIFAR-10 with ResNet-18, accuracy under a 20-step attack reached **56.32%**, 1.62 percentage points above MART. Under a 100-step attack it reached **53.19%** (+0.82 percentage points). Clean accuracy changed from 82.72% to 82.75%.
 - [RiFT · ASK 2025](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#conf3) — I included BatchNorm layers in selective fine-tuning to study the trade-off between clean accuracy and robustness. [Separate course experiment on tuning two layers](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-rift.html)
 
 **[Why CLIP predictions can flip after correction](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#r1)** · Master's thesis research
 
-I studied how unequal text residual lengths can push an incorrect class ahead even when the image representation moves in the intended direction. I proposed a global–local readout (GLD) to reduce that effect.
+I studied how unequal text residual lengths can push an incorrect class ahead even when the image representation moves in the intended direction. I proposed Global–Local Decoding (GLD). With the same extrapolated features on ImageNet and gating disabled, GLD raised PGD10 accuracy from **94.1% to 97.7%**. Clean accuracy fell from **44.0% to 43.8%**. [Controlled comparison](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#gld-results)
 
 ## AI systems · from code to results
-
-### [Financial document QA](https://github.com/frog9088/Samsung_OCR-Chatbot) · Samsung Securities program, Grand Prize
-
-I worked on table detection, OCR and retrieval in a six-person team. We separated tables from body text and combined embedding search with BM25. In the final demo, the system returned Qualcomm's quarterly revenue with a page reference that matched the report.
-
-[Table detection and masking](https://github.com/frog9088/Samsung_OCR-Chatbot/blob/main/llm_rag.py#L286-L329) · [Hybrid retrieval](https://github.com/frog9088/Samsung_OCR-Chatbot/blob/main/llm_rag.py#L139-L170) · [Early answers vs. final demo](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-samsung.html) · [Personal repository](https://github.com/frog9088/samsung_ocr_chatbot)
 
 ### [DoDoDocs](https://github.com/DoDoDocs/dododocs-ai) · Kakao Tech Bootcamp, AI engineering
 
 I built the code analysis, documentation and QA components. Our test run on one Java Spring repository produced **75 Markdown files** — 9 controller guides, 64 test documents and 2 summaries. The chatbot searches source code and generated documentation separately so a reader can check an answer against the implementation.
 
-[Document processor](https://github.com/DoDoDocs/dododocs-ai/blob/develop/ktb_document_processor.py) · [Dual-index retrieval](https://github.com/DoDoDocs/dododocs-ai/blob/chat_server/ktb_chatbot.py#L85-L105) · [Generated example](https://github.com/frog9088/markdown_testing/blob/main/dododocs/42kko/dododocs/RestController/AuthController.md) · [Follow-up questions and verification](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-docs.html)
+[Document processor](https://github.com/DoDoDocs/dododocs-ai/blob/a9198d2b18f7d31576832f4a685a8b4056f22c42/ktb_document_processor.py#L195-L261) · [Dual-index retrieval](https://github.com/DoDoDocs/dododocs-ai/blob/a9198d2b18f7d31576832f4a685a8b4056f22c42/ktb_chatbot.py#L210-L225) · [Query expansion](https://github.com/DoDoDocs/dododocs-ai/blob/a9198d2b18f7d31576832f4a685a8b4056f22c42/ktb_chatbot.py#L336-L359) · [Generated example](https://github.com/frog9088/markdown_testing/blob/main/dododocs/42kko/dododocs/RestController/AuthController.md) · [Follow-up questions and verification](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-docs.html)
+
+### [Financial document QA](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-samsung.html) · Samsung Securities program, Grand Prize
+
+I shared responsibility for OCR and the presentation in a six-person team and worked on table handling and retrieval. Our demo traced Qualcomm’s quarterly revenue to page 3 of the report. The linked team implementation was committed by teammates. My prototype covers PDF ingestion and similarity search.
+
+[My prototype](https://github.com/frog9088/samsung_ocr_chatbot/blob/main/llm_rag.py#L153-L174) · [Team code](https://github.com/frog9088/Samsung_OCR-Chatbot) · [Answers and source pages](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-samsung.html)
 
 ## University projects
 
 | Project | What I implemented or tested |
 | --- | --- |
-| [Parfumo · recommendation code](https://github.com/AromaAlchemists/parfumo/blob/deploy/backend/recsys.py#L23-L90) | Ranked candidates by season and use, then searched reviews for the user's description. [Example recommendations](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-parfumo.html) |
-| [Student outcomes · code](https://github.com/frog9088/DM24_FinalProject) | Combined four models using cross-validation to predict graduation, continued enrollment or dropout. |
-| [Pintos · C](https://github.com/frog9088/OS) | Implemented system calls, process synchronization and scheduling. [Scheduler test results](https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#pintos) |
+| [Parfumo · team code](https://github.com/AromaAlchemists/parfumo/blob/deploy/backend/recsys.py#L23-L90) | I collected product data and worked on vote-aware scoring and review indexing. [Example recommendations](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-parfumo.html) |
+| [Student outcomes · code](https://github.com/frog9088/DM24_FinalProject) | Compared voting and weighted combinations of four classifiers. [Ensemble code](https://github.com/frog9088/DM24_FinalProject/blob/9daba0553820fc69664e0dbcb57f8f360f32e37e/ps4e6.py#L470-L525) |
+| [Pintos · 2022 reports](https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#pintos) | System calls, process synchronization and scheduling. The scheduler passed 21 of 29 tests in my course report. |
 | [Named entity recognition · error analysis](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-ner.html) | Compared LSTM and BiLSTM predictions. Organization tokens misclassified as locations fell from 170 to 69 on the validation set. |
 | [Memory allocator · benchmark](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-allocator.html) | Implemented 20 segregated free lists and coalescing in C. All 11 traces passed validation, with 73% memory utilization. |
 
@@ -120,5 +110,18 @@ I built the code analysis, documentation and QA components. Our test run on one 
     </td>
   </tr>
 </table>
+
+</details>
+
+<details>
+<summary>Developer tools · AI usage visualization</summary>
+
+<p align="center">
+  <a href="https://github.com/frog9088/ai-usage-grass">
+    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
+  </a>
+</p>
+
+[How the chart is generated](https://github.com/frog9088/ai-usage-grass)
 
 </details>
