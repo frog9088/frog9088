@@ -9,6 +9,26 @@
   <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#catalog"><strong>University projects</strong></a>
 </p>
 
+### Activity
+
+<p align="center">
+  <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/frog9088/ai-usage-grass">
+    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
+</p>
+
+<sub>Daily AI usage by provider · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
+
+---
+
 I study what neural networks retain after unlearning and how image classifiers respond to perturbations. I also build retrieval systems that trace answers back to a page in a report or a file in a codebase.
 
 ## Selected research
@@ -101,23 +121,3 @@ I built the code analysis, documentation and QA components. Our test run on one 
 </table>
 
 </details>
-
----
-
-### Activity
-
-<p align="center">
-  <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
-</p>
-
-<p align="center">
-  <a href="https://github.com/frog9088/ai-usage-grass">
-    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
-  </a>
-</p>
-
-<p align="center">
-  <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
-</p>
-
-<sub>Daily AI usage by provider · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
