@@ -3,162 +3,69 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/%EC%A0%95%EB%AF%BC-%EC%9D%B4-1bbb55310/"><strong>LinkedIn</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/"><strong>Portfolio</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://doi.org/10.1016/j.knosys.2026.116283"><strong>Research paper</strong></a>
+  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/%EC%A0%95%EB%AF%BC-%EC%9D%B4-1bbb55310/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html"><strong>Research</strong></a> &nbsp; · &nbsp;
+  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#catalog"><strong>University projects</strong></a>
 </p>
 
-<p align="center">
-  <a href="https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework"><strong>University projects</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/frog9088/Samsung_OCR-Chatbot">Financial document QA</a>
-  &nbsp;·&nbsp; <a href="https://github.com/frog9088/DM24_FinalProject">Student outcome prediction</a>
-  &nbsp;·&nbsp; <a href="https://github.com/frog9088/OS">Pintos OS</a>
-</p>
+I study what neural networks retain after unlearning and how image classifiers respond to perturbations. I also build retrieval systems that trace answers back to a page in a report or a file in a codebase.
 
-<p align="center">
-  <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
-</p>
+## Selected research
 
----
+**[Machine unlearning without class labels](https://doi.org/10.1016/j.knosys.2026.116283)** · Knowledge-Based Systems, 2026 · Co-first author
 
-### Live Activity — AI Tokens × GitHub Commits
+We separated features specific to the data being removed from features shared with the retained data. We evaluated both forgetting and retention across four deletion settings. [Experiments and figures](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#r0) · [BibTeX](https://jungmin-lee-lab.starjungmin.chatgpt.site/publication.bib)
 
-<p align="center">
-  <a href="https://github.com/frog9088/ai-usage-grass">
-    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
-  </a>
-</p>
+**Adversarial robustness** · Two first-author conference papers
 
-<p align="center">
-  <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
-</p>
+- [CGR-MART · IEIE 2026](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#conf2) — I used the change in confidence under perturbation to reweight training examples. On CIFAR-10 with ResNet-18, accuracy under a 20-step attack reached **56.32%**, 1.62 percentage points above MART. Clean accuracy changed from 82.72% to 82.75%.
+- [RiFT · ASK 2025](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#conf3) — I included BatchNorm layers in selective fine-tuning to study the trade-off between clean accuracy and robustness. [Separate course experiment on tuning two layers](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-rift.html)
 
-<sub>
-  <strong>Top:</strong> Provider-colored daily AI token heatmap — <strong>Claude</strong> (coral), <strong>Codex</strong> (emerald), and <strong>Antigravity</strong> (violet) with bottom proportional split bars on mixed-use days, synced automatically from my <a href="https://github.com/frog9088/codex-island">CodexIsland fork</a>.<br/>
-  <strong>Bottom:</strong> Rolling 12-month GitHub contributions and source-code language mix, refreshed daily via GitHub Actions.
-</sub>
+**[Why CLIP predictions can flip after correction](https://jungmin-lee-lab.starjungmin.chatgpt.site/research.html#r1)** · Master's thesis research
 
----
+I studied how unequal text residual lengths can push an incorrect class ahead even when the image representation moves in the intended direction. I proposed a global–local readout (GLD) to reduce that effect.
 
-### Research Highlights
+## AI systems · from code to results
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Label-Agnostic Representation-Level Machine Unlearning</strong><br/>
-      <img src="https://img.shields.io/badge/Knowledge--Based_Systems-Co--1st_Author-10B981?style=flat-square" alt="KBS"/>
-      <br/><br/>
-      Disentangles target-specific and shared features at the representation level so neural networks forget designated concepts without requiring explicit forget-class labels.
-    </td>
-    <td width="50%" valign="top">
-      <strong>Selective Fine-Tuning with BatchNorm for Adversarial Robustness</strong><br/>
-      <img src="https://img.shields.io/badge/ASK_2025-Published_&_SW_Registered-B69CFF?style=flat-square" alt="ASK 2025"/>
-      <br/><br/>
-      Studies selective parameter adaptation including Batch Normalization layers to balance clean generalization against adversarial robustness under perturbation shift.
-    </td>
-  </tr>
-</table>
+### [Financial document QA](https://github.com/frog9088/Samsung_OCR-Chatbot) · Samsung Securities program, Grand Prize
 
----
+I worked on table detection, OCR and retrieval in a six-person team. We separated tables from body text and combined embedding search with BM25. In the final demo, the system returned Qualcomm's quarterly revenue with a page reference that matched the report.
 
-### Selected Projects
+[Table detection and masking](https://github.com/frog9088/Samsung_OCR-Chatbot/blob/main/llm_rag.py#L286-L329) · [Hybrid retrieval](https://github.com/frog9088/Samsung_OCR-Chatbot/blob/main/llm_rag.py#L139-L170) · [Early answers vs. final demo](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-samsung.html) · [Personal repository](https://github.com/frog9088/samsung_ocr_chatbot)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/frog9088/codex-island"><strong>CodexIsland (Custom Fork)</strong></a>&nbsp;
-      <img src="https://img.shields.io/badge/Public-10B981?style=flat-square" alt="Public"/>
-      <br/>
-      <sub>macOS notch multi-provider AI monitor &amp; GitHub grass engine</sub>
-      <br/><br/>
-      Extended with 3–5 provider expanded panels, Antigravity Desktop SQLite token reader, <code>agy usage --json</code> live quota integration, and automated provider-colored GitHub Token Grass sync.
-      <br/><br/>
-      <code>Swift</code> <code>SwiftUI</code> <code>SQLite</code> <code>Git/gh</code>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/frog9088/ai-usage-grass"><strong>AI Token Grass</strong></a>&nbsp;
-      <img src="https://img.shields.io/badge/Public-10B981?style=flat-square" alt="Public"/>
-      <br/>
-      <sub>Multi-provider daily AI telemetry archive &amp; SVG visualizer</sub>
-      <br/><br/>
-      Privacy-safe aggregate daily token ledger (zero prompts, zero paths) powering the multi-color heatmap above with rolling streak tracking and automated Markdown reporting.
-      <br/><br/>
-      <code>JSON</code> <code>SVG</code> <code>Telemetry</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/frog9088/samsung_ocr_chatbot"><strong>Financial Document OCR QA Chatbot</strong></a>&nbsp;
-      <img src="https://img.shields.io/badge/Public-10B981?style=flat-square" alt="Public"/>
-      <br/>
-      <sub>Samsung Securities industry track · On-premise RAG</sub>
-      <br/><br/>
-      On-premise QA service built without external OpenAI/Clova APIs — separates text and tables from financial PDFs/images via OCR and pairs Dense embeddings with BM25 hybrid retrieval in Docker.
-      <br/><br/>
-      <code>Python</code> <code>OCR</code> <code>FAISS</code> <code>BM25</code> <code>Docker</code>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/frog9088/kakaotech_bootcamp_AI"><strong>Dododocs — Codebase Doc &amp; QA</strong></a>&nbsp;
-      <img src="https://img.shields.io/badge/Public-10B981?style=flat-square" alt="Public"/>
-      <br/>
-      <sub>Kakao Tech Bootcamp · Automated code documentation</sub>
-      <br/><br/>
-      Analyzes Java/Spring repositories to generate hierarchical README and module docs, paired with dual-index retrieval (source code vs. generated docs) and query-augmented conversational QA.
-      <br/><br/>
-      <code>Python</code> <code>LangChain</code> <code>RAG</code> <code>Spring</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Fisheye Table Occupancy Analytics</strong>&nbsp;
-      <img src="https://img.shields.io/badge/Private-30363d?style=flat-square" alt="Private"/>
-      <br/>
-      <sub><code>fisheye-table-occupancy</code> · Computer Vision</sub>
-      <br/><br/>
-      End-to-end café/space occupancy system combining 4-view fisheye dewarping, RF-DETR object detection, duplicate suppression, person-table matching, and hysteresis occupancy state tracking.
-      <br/><br/>
-      <code>Python</code> <code>PyTorch</code> <code>RF-DETR</code> <code>OpenCV</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Market Briefing &amp; Swing Screener</strong>&nbsp;
-      <img src="https://img.shields.io/badge/Private-30363d?style=flat-square" alt="Private"/>
-      <br/>
-      <sub><code>valley-pipeline</code> · <code>swing-market-screener</code></sub>
-      <br/><br/>
-      Automated end-of-day equity screening research and daily PDF market briefing pipeline with public market-data ingestion, narrative QA checks, and headless Chromium PDF rendering.
-      <br/><br/>
-      <code>Python</code> <code>Pandas</code> <code>Headless PDF</code> <code>CI</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Heart-Harmony AI</strong>&nbsp;
-      <img src="https://img.shields.io/badge/Private-30363d?style=flat-square" alt="Private"/>
-      <br/>
-      <sub><code>heart-harmony-ai</code> · 3-Day LLM Hackathon</sub>
-      <br/><br/>
-      Real-time cross-cultural conversational translation assistant incorporating dialogue history and cultural nuance context for natural multilingual communication.
-      <br/><br/>
-      <code>Python</code> <code>LLM</code> <code>Prompting</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Browser Games (Side Quests)</strong>&nbsp;
-      <img src="https://img.shields.io/badge/Private-30363d?style=flat-square" alt="Private"/>
-      <br/>
-      <sub><code>ive-dive-city</code> · <code>ive-beat-the-scene</code></sub>
-      <br/><br/>
-      Two web games built from scratch in vanilla JavaScript — a multi-character pixel-art side-scrolling action platformer and a beat-synced rhythm game.
-      <br/><br/>
-      <code>JavaScript</code> <code>HTML5 Canvas</code> <code>Web Audio</code>
-    </td>
-  </tr>
-</table>
+### [DoDoDocs](https://github.com/DoDoDocs/dododocs-ai) · Kakao Tech Bootcamp, AI engineering
 
----
+I built the code analysis, documentation and QA components. Our test run on one Java Spring repository produced **75 Markdown files** — 9 controller guides, 64 test documents and 2 summaries. The chatbot searches source code and generated documentation separately so a reader can check an answer against the implementation.
 
-### Tech Stack
+[Document processor](https://github.com/DoDoDocs/dododocs-ai/blob/develop/ktb_document_processor.py) · [Dual-index retrieval](https://github.com/DoDoDocs/dododocs-ai/blob/chat_server/ktb_chatbot.py#L85-L105) · [Generated example](https://github.com/frog9088/markdown_testing/blob/main/dododocs/42kko/dododocs/RestController/AuthController.md) · [Follow-up questions and verification](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-docs.html)
+
+## University projects
+
+| Project | What I implemented or tested |
+| --- | --- |
+| [Parfumo · recommendation code](https://github.com/AromaAlchemists/parfumo/blob/deploy/backend/recsys.py#L23-L90) | Ranked candidates by season and use, then searched reviews for the user's description. [Example recommendations](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-parfumo.html) |
+| [Student outcomes · code](https://github.com/frog9088/DM24_FinalProject) | Combined four models using cross-validation to predict graduation, continued enrollment or dropout. |
+| [Pintos · C](https://github.com/frog9088/OS) | Implemented system calls, process synchronization and scheduling. [Scheduler test results](https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#pintos) |
+| [Named entity recognition · error analysis](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-ner.html) | Compared LSTM and BiLSTM predictions. Organization tokens misclassified as locations fell from 170 to 69 on the validation set. |
+| [Memory allocator · benchmark](https://jungmin-lee-lab.starjungmin.chatgpt.site/study-allocator.html) | Implemented 20 segregated free lists and coalescing in C. All 11 traces passed validation, with 73% memory utilization. |
+
+[20 case studies](https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#cases) · [Browse all 54 projects and assignments](https://jungmin-lee-lab.starjungmin.chatgpt.site/coursework.html#catalog) · [Bootcamp notebooks](https://github.com/frog9088/kakaotech_bootcamp_AI)
+
+<details>
+<summary><strong>More engineering projects</strong> · developer tools, computer vision and web apps</summary>
+
+- [CodexIsland](https://github.com/frog9088/codex-island) — Extended a SwiftUI macOS app with multi-provider usage panels, a SQLite usage reader and automatic activity updates.
+- [AI Token Grass](https://github.com/frog9088/ai-usage-grass) — Renders daily provider totals as an SVG heatmap without storing prompts or file paths.
+- [Fisheye table occupancy](https://jungmin-lee-lab.starjungmin.chatgpt.site/projects.html#p0) — Combined four dewarped views, RF-DETR detection and temporal tracking to distinguish seated visitors from passersby.
+- [Heart-Harmony](https://jungmin-lee-lab.starjungmin.chatgpt.site/projects.html#p4) — Built a FastAPI translation backend that uses conversation history to preserve tone in cross-language chat.
+- **Market briefing and screening** — Automated end-of-day screening and PDF generation with Python, Pandas and headless Chromium.
+- [Browser games and personal projects](https://jungmin-lee-lab.starjungmin.chatgpt.site/studio.html) — Built a pixel-art platformer and a rhythm game with JavaScript, Canvas and Web Audio.
+
+</details>
+
+<details>
+<summary><strong>Tools and languages</strong></summary>
 
 <table>
   <tr>
@@ -192,3 +99,25 @@
     </td>
   </tr>
 </table>
+
+</details>
+
+---
+
+### Activity
+
+<p align="center">
+  <img src="./assets/kpi-strip.svg" alt="Key Metrics" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/frog9088/ai-usage-grass">
+    <img src="https://raw.githubusercontent.com/frog9088/ai-usage-grass/main/ai-usage-grass.svg" alt="AI Token Grass" width="100%"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
+</p>
+
+<sub>Daily AI usage by provider · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
