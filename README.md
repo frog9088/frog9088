@@ -26,7 +26,7 @@
   <img src="./assets/github-activity.svg" alt="GitHub Commit Activity" width="100%"/>
 </p>
 
-<sub>Daily AI usage by provider · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
+<sub>Daily AI usage by provider via <a href="https://github.com/frog9088/orbitbar">OrbitBar</a> · GitHub contributions and language mix over the last 12 months. [How the heatmap works](https://github.com/frog9088/ai-usage-grass)</sub>
 
 ---
 
@@ -76,7 +76,7 @@ I built the code analysis, documentation and QA components. Our test run on one 
 <details>
 <summary><strong>More engineering projects</strong> · developer tools, computer vision and web apps</summary>
 
-- [CodexIsland](https://github.com/frog9088/codex-island) — Extended a SwiftUI macOS app with multi-provider usage panels, a SQLite usage reader and automatic activity updates.
+- [OrbitBar](https://github.com/frog9088/orbitbar) — Integrated multi-provider AI usage tracking, window tiling and menu bar controls in a macOS app. It syncs daily token totals to AI Token Grass.
 - [AI Token Grass](https://github.com/frog9088/ai-usage-grass) — Renders daily provider totals as an SVG heatmap without storing prompts or file paths.
 - [Fisheye table occupancy](https://jungmin-lee-lab.starjungmin.chatgpt.site/projects.html#p0) — Combined four dewarped views, RF-DETR detection and temporal tracking to distinguish seated visitors from passersby.
 - [Heart-Harmony](https://jungmin-lee-lab.starjungmin.chatgpt.site/projects.html#p4) — Built a FastAPI translation backend that uses conversation history to preserve tone in cross-language chat.

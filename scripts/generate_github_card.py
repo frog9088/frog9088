@@ -88,7 +88,7 @@ query {
 }
 """
 
-INCLUDED_FORKS = {"codex-island"}
+INCLUDED_FORKS = {"orbitbar"}
 
 
 def fetch_graphql() -> dict:
